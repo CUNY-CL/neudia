@@ -1,10 +1,10 @@
 [project]
 name = "neudia"
-version = "0.0.12"
+version = "0.0.13"
 description = "Neural diacritization"
 license = "Apache-2.0"
 readme = "README.md"
-requires-python = ">=3.10,<3.15"
+requires-python = ">=3.11,<3.16"
 authors = [
     { name = "Kyle Gorman", email = "kylebgorman@gmail.com" },
 ]
@@ -15,26 +15,26 @@ keywords = [
     "language",
 ]
 classifiers = [
-    "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
     "Programming Language :: Python :: 3.13",
     "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: 3.15",
     "Development Status :: 4 - Beta",
     "Environment :: Console",
     "Operating System :: OS Independent",
     "Topic :: Text Processing :: Linguistic",
 ]
 dependencies = [
-    "PyYAML>=6.0.2,<7.0.0",
     "jsonargparse[signatures]>=4.40.0,<5.0.0",
-    "lightning==2.6.0",
-    "omegaconf==2.3.0",
-    "torch==2.9.1",
-    "torchmetrics==1.8.2",
+    "lightning>=2.6.0,<3.0.0",
+    "omegaconf>=2.3.0",
+    "pyyaml>=6.0.2,<7.0.0",
+    "torch>=2.15.0,<3.0.0",
+    "torchmetrics>=1.8.2,<2.0.0",
     "transformers>=4.44.0,<5.0.0",
-    "yoyodyne>=0.5.16",
-    "wandb>=0.18.7,<0.19.8",
+    "wandb>=0.18.0,<1.0.0",
+    "yoyodyne>=0.5.28",
 ]
 [build-system]
 requires = ["setuptools >= 72.1.0", "wheel"]
