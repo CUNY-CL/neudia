@@ -1,6 +1,6 @@
 [project]
 name = "neudia"
-version = "0.0.11"
+version = "0.0.12"
 description = "Neural diacritization"
 license = "Apache-2.0"
 readme = "README.md"
@@ -33,7 +33,7 @@ dependencies = [
     "torch==2.9.1",
     "torchmetrics==1.8.2",
     "transformers>=4.44.0,<5.0.0",
-    "yoyodyne>=0.5.12",
+    "yoyodyne>=0.5.16",
     "wandb>=0.18.7,<0.19.8",
 ]
 [build-system]
