@@ -9,7 +9,7 @@ from yoyodyne import callbacks as yoyodyne_callbacks, trainers
 from . import callbacks, data, models
 
 # Register OmegaConf resolvers here.
-omegaconf.OmegaConf.register_new_resolver("multiply", lambda x, y: x * y)
+omegaconf.OmegaConf.register_resolver("multiply", lambda x, y: x * y)
 
 
 class NeudiaCLI(cli.LightningCLI):
