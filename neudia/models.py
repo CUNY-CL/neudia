@@ -14,7 +14,7 @@ from torchmetrics import classification
 import wandb
 from yoyodyne.models import modules
 
-from . import data, defaults, taggers, special
+from . import data, defaults, losses, taggers, special
 
 
 class Neudia(lightning.LightningModule):
@@ -30,7 +30,7 @@ class Neudia(lightning.LightningModule):
     encoder: modules.BaseEncoder
     index: data.Index | None
     tagger: taggers.Tagger
-    loss_func: nn.CrossEntropyLoss
+    loss_func: losses.CandidateCrossEntropyLoss
     optimizer: optim.Optimizer
     scheduler: optim.lr_scheduler.LRScheduler
     encoder_keep: torch.Tensor
@@ -56,9 +56,7 @@ class Neudia(lightning.LightningModule):
         if hasattr(self.encoder, "index") and self.encoder.index is None:
             self.encoder.index = index
         self.tagger = taggers.Tagger(self.encoder.output_size, tags_vocab_size)
-        self.loss_func = nn.CrossEntropyLoss(
-            ignore_index=special.PAD_IDX, label_smoothing=label_smoothing
-        )
+        self.loss_func = losses.CandidateCrossEntropyLoss(label_smoothing)
         self.optimizer = optimizer
         self.scheduler = scheduler
         self.accuracy = classification.MulticlassAccuracy(
